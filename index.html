@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="theme-color" content="#FFE680" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kool Talks (@kooltalksofficials) — Link in Bio</title>
   <meta name="description" content="Kool Talks: Google Sheets & Excel tricks, Kitaabein, Chutti Kitchen aur Smart Hacks — Hinglish mein." />
@@ -490,6 +491,48 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* ===== Kool Talks logo theme (cream-yellow + green) ===== */
+    :root{
+      --bg-base:#FFE680; --bg-card:#FFF8D6; --bg-card-hover:#FFF2B8;
+      --border-subtle:rgba(4,120,60,0.22); --border-yellow:#E6B800; --border-green:#04AD50;
+      --accent-yellow:#FFD400; --accent-green:#04AD50; --accent-green-dark:#03843D;
+      --text-primary:#0E3B22; --text-secondary:#3F5F4B; --text-dark:#0E3B22;
+    }
+    body{
+      background-color:#FFE680;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255,255,255,0.55) 0%, transparent 42%),
+        radial-gradient(circle at 88% 35%, rgba(4,173,80,0.14) 0%, transparent 45%),
+        linear-gradient(180deg,#FFE680 0%,#FFD84D 100%);
+      background-attachment:fixed;
+    }
+    .logo-wrapper{background:linear-gradient(135deg,#04AD50,#FFD400);box-shadow:0 8px 24px rgba(4,173,80,0.25);}
+    .logo-inner{background:#FFE89A;border-color:#FFF8D6;}
+    .brand-title{color:#04AD50;text-shadow:0 2px 0 #FFF3B0;font-size:1.75rem;}
+    .handle-pill{color:#0E3B22;background:#FFF8D6;border:1.5px solid #04AD50;}
+    .tagline{color:#0E3B22;font-weight:600;}
+    .section-label{color:#03843D;}
+    .section-label::after{background:rgba(4,120,60,0.3);}
+    .btn-sheets{background:#04AD50;color:#FFF8D6;border:2px solid #03843D;box-shadow:0 6px 18px rgba(4,173,80,0.3);}
+    .btn-sheets .btn-icon{background:rgba(255,212,0,0.25);color:#FFD400;}
+    .btn-sheets:hover,.btn-sheets:active{background:#03983F;box-shadow:0 10px 24px rgba(4,173,80,0.38);}
+    .badge-soon{background:#FFD400;color:#0E3B22;}
+    .btn-youtube,.btn-instagram{background:#FFF8D6;color:#0E3B22;border:2px solid #04AD50;}
+    .btn-youtube:hover,.btn-instagram:hover{background:#FFF2B8;border-color:#03843D;}
+    .btn-instagram .btn-icon{background:rgba(4,173,80,0.14);color:#04AD50;}
+    .pillar-card{background:#FFF8D6;border:1.5px solid rgba(4,173,80,0.35);}
+    .pillar-card:hover{background:#FFF2B8;}
+    .pillar-card.green-accent{border-top:4px solid #04AD50;}
+    .pillar-card.yellow-accent{border-top:4px solid #E6B800;}
+    .pillar-emoji{background:#FFE680;}
+    .pillar-title{color:#0E3B22;}
+    .pillar-desc{color:#3F5F4B;}
+    .form-card{background:#FFF8D6;border:2px dashed #04AD50;background-image:none;}
+    .form-title{color:#04AD50;}
+    .footer{color:#3F5F4B;}
+    .footer span{color:#04AD50;}
+    .toast{background:#0E3B22;color:#FFF8D6;border-color:#FFD400;}
   </style>
 </head>
 <body>
@@ -556,7 +599,7 @@
               <span class="btn-subtext">Subscribe @kooltalksofficials</span>
             </div>
           </div>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#04AD50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="7" y1="17" x2="17" y2="7"></line>
             <polyline points="7 7 17 7 17 17"></polyline>
           </svg>
@@ -578,7 +621,7 @@
               <span class="btn-subtext">Reels &amp; daily updates</span>
             </div>
           </div>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#04AD50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="7" y1="17" x2="17" y2="7"></line>
             <polyline points="7 7 17 7 17 17"></polyline>
           </svg>
