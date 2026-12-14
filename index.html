@@ -592,6 +592,30 @@
     <section aria-label="Important Links">
       <div class="section-label">Direct Links</div>
       <div class="links-stack">
+        <!-- Browser calculator: Steel Weight Calculator (D²/162) -->
+        <a href="steel.html" class="btn-link btn-sheets">
+          <div class="btn-left">
+            <div class="btn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="11" x2="8" y2="11.01"></line><line x1="12" y1="11" x2="12" y2="11.01"></line><line x1="16" y1="11" x2="16" y2="11.01"></line><line x1="8" y1="15" x2="8" y2="15.01"></line><line x1="12" y1="15" x2="12" y2="15.01"></line><line x1="16" y1="15" x2="16" y2="18"></line><line x1="8" y1="18" x2="12" y2="18"></line></svg></div>
+            <div class="btn-text-group">
+              <span>Steel Weight Calculator (D²/162)</span>
+              <span class="btn-subtext">Sariya ka wazan turant · bina login</span>
+            </div>
+          </div>
+          <span class="badge-soon">NEW</span>
+        </a>
+
+        <!-- Browser calculator: Concrete Calculator: Cement kitne bag? -->
+        <a href="concrete.html" class="btn-link btn-sheets">
+          <div class="btn-left">
+            <div class="btn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="11" x2="8" y2="11.01"></line><line x1="12" y1="11" x2="12" y2="11.01"></line><line x1="16" y1="11" x2="16" y2="11.01"></line><line x1="8" y1="15" x2="8" y2="15.01"></line><line x1="12" y1="15" x2="12" y2="15.01"></line><line x1="16" y1="15" x2="16" y2="18"></line><line x1="8" y1="18" x2="12" y2="18"></line></svg></div>
+            <div class="btn-text-group">
+              <span>Concrete Calculator: Cement kitne bag?</span>
+              <span class="btn-subtext">Cement, sand, aggregate · M5 se M20</span>
+            </div>
+          </div>
+          <span class="badge-soon">NEW</span>
+        </a>
+
         
         <!-- Practice sheet: Site Ka Formula Ep1: Steel Weight (newest) -->
         <a href="https://docs.google.com/spreadsheets/d/1CxWJUYzahwS7KZirbzCP90Zd-lO8aG9MneetSqE6DKE/copy" target="_blank" rel="noopener noreferrer" class="btn-link btn-sheets">
@@ -790,5 +814,96 @@
       }
     }
   </script>
+  <!-- ===== Kool Talks 3D water-ripple background (no library, light for phones) ===== -->
+  <canvas id="ktRipple" aria-hidden="true"></canvas>
+  <style>
+    #ktRipple{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block;}
+  </style>
+  <script>
+  (function(){
+    var cv=document.getElementById('ktRipple'); if(!cv||!cv.getContext) return;
+    var ctx=cv.getContext('2d',{alpha:false});
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var W,H,S,a,b,img,data,running=true,slow=false;
+    // Brand colours: cream #FDE69A, green #04A550, white highlight
+    var CR=253,CG=230,CB=154, GR=4,GG=165,GB=80;
+    function setup(){
+      var vw=window.innerWidth, vh=window.innerHeight;
+      S=Math.max(3,Math.sqrt(vw*vh/45000));          // cell size in px (approx 45k cells max)
+      W=Math.max(40,Math.ceil(vw/S)); H=Math.max(40,Math.ceil(vh/S));
+      cv.width=W; cv.height=H;
+      a=new Float32Array(W*H); b=new Float32Array(W*H);
+      img=ctx.createImageData(W,H); data=img.data;
+      for(var i=3;i<data.length;i+=4) data[i]=255;
+    }
+    function drop(px,py,r,amp){
+      var cx=Math.round(px/S), cy=Math.round(py/S);
+      for(var y=-r;y<=r;y++)for(var x=-r;x<=r;x++){
+        var d=x*x+y*y; if(d>r*r) continue;
+        var X=cx+x,Y=cy+y; if(X<1||Y<1||X>=W-1||Y>=H-1) continue;
+        a[Y*W+X]+=amp*(1-d/(r*r+1));
+      }
+    }
+    function step(){
+      for(var y=1;y<H-1;y++){var o=y*W;
+        for(var x=1;x<W-1;x++){var i=o+x;
+          var n=(a[i-1]+a[i+1]+a[i-W]+a[i+W])*0.5-b[i];
+          b[i]=n*0.982;
+        }}
+      var t=a;a=b;b=t;
+    }
+    function render(time){
+      var t=time*0.00035;
+      // Slow flowing waves (always) + ripple heights -> shaded like a 3D water surface
+      for(var y=1;y<H-1;y++){
+        var fy=y*S;
+        for(var x=1;x<W-1;x++){
+          var i=y*W+x, fx=x*S;
+          var sx=(a[i+1]-a[i-1])*0.012, sy=(a[i+W]-a[i-W])*0.012;
+          // analytic slope of gentle flow field
+          sx+=0.75*Math.cos(fx*0.016+fy*0.006+t*2.1)+0.45*Math.cos(fx*0.027-fy*0.011-t*1.3);
+          sy+=0.60*Math.cos(fy*0.014-fx*0.008+t*1.7)+0.35*Math.cos(fy*0.024+fx*0.010-t*0.9);
+          var L=-(sx*0.62+sy*0.78)*0.22;               // light from top-left
+          var r,g,bl,p=i*4;
+          if(L>0){ L=L>1?1:L; L*=0.75;                  // highlight -> white
+            r=CR+(255-CR)*L; g=CG+(255-CG)*L; bl=CB+(255-CB)*L;
+          } else { L=-L; L=L>1?1:L; L*=0.32;            // shadow -> soft green
+            r=CR+(GR-CR)*L; g=CG+(GG-CG)*L; bl=CB+(GB-CB)*L;
+          }
+          data[p]=r; data[p+1]=g; data[p+2]=bl;
+        }
+      }
+      ctx.putImageData(img,0,0);
+    }
+    var last=0, frames=0, slowCount=0, nextDrop=0, prevT=0;
+    function loop(time){
+      if(!running) return;
+      requestAnimationFrame(loop);
+      if(time-last<32) return;                          // ~30 fps, saves battery
+      var dt=time-last; last=time;
+      if(frames>20 && frames<140){ if(dt>60) slowCount++; if(slowCount>25){ slow=true; running=false; return; } }
+      frames++;
+      if(time>nextDrop){ drop(Math.random()*window.innerWidth,Math.random()*window.innerHeight,2,120); nextDrop=time+2200+Math.random()*2500; }
+      step(); render(time);
+    }
+    setup();
+    if(reduce){ render(0); }
+    else {
+      requestAnimationFrame(loop);
+      window.addEventListener('pointerdown',function(e){ if(!slow) drop(e.clientX,e.clientY,4,700); },{passive:true});
+      var lastMove=0;
+      window.addEventListener('pointermove',function(e){
+        if(slow||e.pointerType!=='mouse') return;
+        var n=performance.now(); if(n-lastMove<45) return; lastMove=n;
+        drop(e.clientX,e.clientY,2,90);
+      },{passive:true});
+      document.addEventListener('visibilitychange',function(){
+        if(document.hidden){ running=false; } else if(!slow && !running){ running=true; requestAnimationFrame(loop); }
+      });
+    }
+    var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ setup(); render(performance.now()); },200); });
+  })();
+  </script>
+
 </body>
 </html>
