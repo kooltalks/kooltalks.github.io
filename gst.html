@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FDE69A" />
+  <title>GST Calculator – Bill Total se Base Amount, CGST/SGST (Inclusive) | Kool Talks</title>
+  <meta name="description" content="Free GST calculator: GST shamil bill (inclusive) se base amount aur GST nikalo, ya base se total. CGST/SGST ya IGST split, 5%, 18%, 40% rates. Seedha 18% ghatane wali galti bhi dikhata hai. Hinglish mein." />
+  <meta name="keywords" content="GST calculator, GST inclusive calculator, reverse GST calculator, base amount from total, CGST SGST calculator, GST formula, bill ka funda" />
+  <link rel="canonical" href="https://kooltalks.github.io/gst.html" />
+  <meta property="og:title" content="GST Calculator – Total se Base | Kool Talks" />
+  <meta property="og:description" content="₹11,800 ka bill, base ₹10,000 ya ₹9,676? Sahi formula se turant nikalo." />
+  <meta property="og:url" content="https://kooltalks.github.io/gst.html" />
+  <link rel="icon" href="data:image/jpeg;base64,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" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{-webkit-tap-highlight-color:transparent}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#FDE69A;color:#14402A;line-height:1.5;min-height:100vh;padding:20px 14px 48px;overflow-x:hidden}
+    .wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+    .top{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+    .top img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 5px #04A550}
+    .top b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.35rem;color:#04A550;letter-spacing:.5px}
+    .top span{display:block;font-size:.72rem;color:#1F4D33;font-weight:600}
+    .card{background:rgba(255,248,222,.94);border:2px solid #04A550;border-radius:18px;box-shadow:4px 4px 0 #fff,0 10px 30px rgba(4,90,45,.12);padding:18px 16px;backdrop-filter:blur(2px)}
+    h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:2rem;line-height:1.1;color:#04A550;text-shadow:2px 2px 0 #fff}
+    h1 small{display:block;font-family:inherit;font-size:1.05rem;color:#14402A;text-shadow:none;margin-top:6px}
+    h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.25rem;color:#04A550;margin-bottom:10px;letter-spacing:.3px}
+    .pill{display:inline-block;background:#04A550;color:#FDE69A;font-weight:800;font-size:.72rem;padding:4px 10px;border-radius:999px;letter-spacing:.6px;margin-bottom:10px}
+    label{font-size:.78rem;font-weight:700;color:#1F4D33;display:block;margin-bottom:4px}
+    input,select{width:100%;font-size:1.05rem;padding:11px 10px;border:2px solid #04A550;border-radius:12px;background:#fff;color:#14402A;font-weight:600;outline:none;-webkit-appearance:none;appearance:none}
+    select{background-image:linear-gradient(45deg,transparent 50%,#04A550 50%),linear-gradient(135deg,#04A550 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 12px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:26px;padding-left:8px}
+    input:focus,select:focus{box-shadow:0 0 0 4px rgba(4,165,80,.22)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:.95rem;padding:12px 14px;border-radius:14px;border:none;cursor:pointer;text-decoration:none;transition:transform .15s}
+    .btn:active{transform:scale(.97)}
+    .btn-g{background:#04A550;color:#FDE69A;box-shadow:0 0 0 3px #fff,0 0 0 5px #04A550}
+    .btn-o{background:#FFF8DE;color:#04A550;border:2px solid #04A550}
+    .btn-w{background:#25D366;color:#fff}
+    .result{background:#04A550;color:#FDE69A;border-radius:16px;padding:16px;text-align:center;box-shadow:0 0 0 3px #fff,0 0 0 5px #04A550}
+    .result .big{font-family:Anton,Impact,sans-serif;font-size:2.6rem;line-height:1.05;color:#fff}
+    .result .sub{font-weight:700;font-size:.9rem}
+    table{width:100%;border-collapse:collapse;font-size:.92rem}
+    th,td{padding:8px 6px;border-bottom:1px dashed rgba(4,165,80,.45);text-align:right}
+    th:first-child,td:first-child{text-align:left}
+    th{font-size:.72rem;text-transform:uppercase;color:#04A550;letter-spacing:.5px}
+    tfoot td{font-weight:900;border-bottom:none;border-top:2px solid #04A550}
+    .note{font-size:.86rem;color:#1F4D33}
+    .note p+p{margin-top:8px}
+    .formula{font-family:Anton,Impact,sans-serif;font-size:1.6rem;color:#04A550;text-align:center;background:#fff;border:2px dashed #04A550;border-radius:14px;padding:8px;margin:6px 0 10px}
+    .warn{background:#FFF1D6;border-left:5px solid #E08A00;border-radius:10px;padding:10px 12px;font-size:.84rem;color:#5A3A00}
+    .links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .links .btn{width:100%}
+    .foot{text-align:center;font-size:.75rem;color:#1F4D33}
+    .foot a{color:#04A550;font-weight:800}
+    .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:#14402A;color:#FDE69A;font-weight:700;padding:10px 16px;border-radius:12px;transition:transform .3s,opacity .3s;z-index:9;opacity:0;visibility:hidden}
+    .toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+    @media (max-width:380px){h1{font-size:1.7rem}.result .big{font-size:2.2rem}}
+
+    .grid2{display:grid;grid-template-columns:0.8fr 1.2fr;gap:10px}
+    #sup{font-size:.92rem}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;border:2px solid #04A550;border-radius:12px;overflow:hidden;margin-bottom:12px}
+    .tabs button{border:none;background:#fff;color:#04A550;font-weight:800;padding:10px;font-size:.88rem;cursor:pointer}
+    .tabs button.on{background:#04A550;color:#FDE69A}
+    .field{margin-bottom:10px}
+    .hidden{display:none}
+    .mat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+    .mat div{background:#FFF8DE;color:#14402A;border-radius:12px;padding:8px 4px;font-weight:700;font-size:.78rem}
+    .mat b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.3rem;color:#04A550}
+    .oops{margin-top:12px;background:#C0392B;color:#fff;border-radius:12px;padding:10px;font-weight:800;font-size:.9rem}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="top" href="./"><img src="data:image/jpeg;base64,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" alt="Kool Talks logo" /><div><b>KOOL TALKS</b><span>Bill Ka Funda · Free Calculator</span></div></a>
+
+    <section class="card">
+      <span class="pill">BILL KA FUNDA</span>
+      <h1>GST Calculator<small>Bill total se base aur GST – sahi formula se</small></h1>
+    </section>
+
+    <section class="card" aria-label="Calculator">
+      <div class="tabs" role="tablist">
+        <button type="button" class="on" id="tabInc">Total se Base (GST shamil)</button>
+        <button type="button" id="tabExc">Base se Total</button>
+      </div>
+      <div class="field"><label id="amtLabel">Bill ka total (₹, GST ke saath)</label><input id="amt" type="number" inputmode="decimal" min="0" step="0.01" value="11800"></div>
+      <div class="grid2">
+        <div><label>GST rate</label><select id="rate">
+          <option value="5">5%</option>
+          <option value="18" selected>18%</option>
+          <option value="40">40%</option>
+          <option value="12">12% (purane bill)</option>
+          <option value="28">28% (purane bill)</option>
+          <option value="custom">Apna rate</option>
+        </select></div>
+        <div><label>Supply (GST split)</label><select id="sup">
+          <option value="intra">Same state (C+S)</option>
+          <option value="inter">Doosra state (IGST)</option>
+        </select></div>
+      </div>
+      <div id="customBox" class="field hidden" style="margin-top:10px"><label>Rate (%)</label><input id="rateC" type="number" inputmode="decimal" min="0" step="0.01" value="3"></div>
+    </section>
+
+    <section class="result" aria-live="polite">
+      <div class="sub" id="bigLbl">BASE AMOUNT</div>
+      <div class="big" id="big">₹0</div>
+      <div class="sub" id="bigSub"></div>
+      <div class="mat" id="split"></div>
+      <div class="oops" id="oops"></div>
+    </section>
+
+    <section class="card">
+      <h2>Hisaab step by step</h2>
+      <table><tbody id="steps"></tbody></table>
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <button class="btn btn-g" id="copyBtn" type="button">Result copy karo</button>
+        <a class="btn btn-w" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp par bhejo</a>
+      </div>
+    </section>
+
+    <section class="card note">
+      <h2>Formula samjho</h2>
+      <div class="formula">Base = Total ÷ (1 + Rate)</div>
+      <p>Sheet mein: <b>=ROUND(B2/(1+C2),2)</b> &nbsp;(B2 = total, C2 = rate jaise 18%).</p>
+      <p><b>GST</b> = Total − Base. Same state mein GST aadha aadha: CGST + SGST. Doosre state ki supply par poora IGST.</p>
+      <p><b>Galti kahan hoti hai?</b> ₹11,800 se seedha 18% ghata diya toh ₹9,676 aata hai, jo galat hai. 18% base par lagta hai, total par nahi. Sahi base ₹10,000 hai.</p>
+      <p><b>Quiz:</b> ₹5,900 ka bill, 18% GST shamil. Base kitna? Upar daal ke check karo.</p>
+      <div class="warn" style="margin-top:10px"><b>Dhyan do:</b> 22 Sep 2025 se GST ke main rate 5% aur 18% hain, kuch luxury cheezon par 40%. 12% aur 28% sirf purane bills ke liye rakhe hain. Kis item par kitna GST, ye apne CA ya invoice se confirm karo. Ye sirf samjhane aur hisaab ke liye hai, tax salah nahi.</div>
+    </section>
+
+    <section class="card">
+      <h2>Video aur practice sheet</h2>
+      <div class="links">
+        <a class="btn btn-g" href="https://www.youtube.com/shorts/lluCPJf5Fnw" target="_blank" rel="noopener">▶ Short dekho</a>
+        <a class="btn btn-g" href="https://docs.google.com/spreadsheets/d/1jWfiJPab5IDNjmspsxtsrE2MbTE6nSVTJgZb5Rr7kos/copy" target="_blank" rel="noopener">Practice sheet</a>
+        <a class="btn btn-o" href="steel.html">Steel calculator</a>
+        <a class="btn btn-o" href="concrete.html">Concrete calculator</a>
+      </div>
+      <div style="margin-top:10px"><a class="btn btn-o" style="width:100%" href="./">Home</a></div>
+    </section>
+
+    <p class="foot">Screen par kahin bhi tap karo, paani hilega 😉<br />Bana hai <a href="./">Kool Talks</a> ne · Sirf samjhane aur hisaab ke liye</p>
+  </main>
+  <div class="toast" id="toast">Copy ho gaya!</div>
+
+  <script>
+  (function(){
+    var $=function(id){return document.getElementById(id);};
+    var mode='inc', summary='';
+    function r2(n){return Math.round((n+Number.EPSILON)*100)/100;}
+    function rs(n){return '₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}
+    function calc(){
+      var amt=parseFloat($('amt').value)||0;
+      var rp=$('rate').value==='custom'?(parseFloat($('rateC').value)||0):+$('rate').value, r=rp/100;
+      var base,gst,total;
+      if(mode==='inc'){ total=amt; base=r2(total/(1+r)); gst=r2(total-base); }
+      else { base=amt; gst=r2(base*r); total=r2(base+gst); }
+      var intra=$('sup').value==='intra', half=r2(gst/2);
+      $('bigLbl').textContent = mode==='inc' ? 'BASE AMOUNT' : 'BILL TOTAL';
+      $('big').textContent = mode==='inc' ? rs(base) : rs(total);
+      $('bigSub').textContent = 'GST '+rp+'% = '+rs(gst);
+      $('split').innerHTML = intra
+        ? '<div>CGST '+(rp/2)+'%<b>'+rs(half)+'</b></div><div>SGST '+(rp/2)+'%<b>'+rs(r2(gst-half))+'</b></div>'
+        : '<div style="grid-column:1/-1">IGST '+rp+'%<b>'+rs(gst)+'</b></div>';
+      var wrong=r2(amt*(1-r)), diff=r2(base-wrong);
+      var showOops = mode==='inc' && r>0 && amt>0;
+      $('oops').style.display = showOops ? 'block':'none';
+      $('oops').textContent = showOops ? 'Seedha '+rp+'% ghatate toh '+rs(wrong)+' aata, yaani '+rs(diff)+' ka farak. Wo galat tareeka hai!' : '';
+      $('steps').innerHTML = mode==='inc'
+        ? '<tr><td>Bill total</td><td>'+rs(total)+'</td></tr><tr><td>Base = '+rs(total)+' ÷ '+(1+r).toFixed(4).replace(/0+$/,'').replace(/\.$/,'')+'</td><td><b>'+rs(base)+'</b></td></tr><tr><td>GST = Total − Base</td><td>'+rs(gst)+'</td></tr>'+(intra?'<tr><td>CGST + SGST (aadha aadha)</td><td>'+rs(half)+' + '+rs(r2(gst-half))+'</td></tr>':'<tr><td>IGST</td><td>'+rs(gst)+'</td></tr>')
+        : '<tr><td>Base</td><td>'+rs(base)+'</td></tr><tr><td>GST = Base × '+rp+'%</td><td>'+rs(gst)+'</td></tr><tr><td>Total = Base + GST</td><td><b>'+rs(total)+'</b></td></tr>'+(intra?'<tr><td>CGST + SGST</td><td>'+rs(half)+' + '+rs(r2(gst-half))+'</td></tr>':'<tr><td>IGST</td><td>'+rs(gst)+'</td></tr>');
+      summary='GST hisaab ('+rp+'%, '+(intra?'CGST+SGST':'IGST')+')\nTotal: '+rs(total)+'\nBase: '+rs(base)+'\nGST: '+rs(gst)+(intra?' (CGST '+rs(half)+' + SGST '+rs(r2(gst-half))+')':'')+'\nFree calculator: https://kooltalks.github.io/gst.html';
+      $('waBtn').href='https://wa.me/?text='+encodeURIComponent(summary);
+    }
+    function setMode(m){ mode=m; $('tabInc').classList.toggle('on',m==='inc'); $('tabExc').classList.toggle('on',m==='exc');
+      $('amtLabel').textContent = m==='inc' ? 'Bill ka total (₹, GST ke saath)' : 'Base amount (₹, GST ke bina)';
+      $('amt').value = m==='inc' ? 11800 : 10000; calc(); }
+    $('tabInc').onclick=function(){setMode('inc');}; $('tabExc').onclick=function(){setMode('exc');};
+    $('rate').onchange=function(){ $('customBox').classList.toggle('hidden',this.value!=='custom'); calc(); };
+    document.querySelector('main').addEventListener('input',calc);
+    document.querySelector('main').addEventListener('change',calc);
+    var toast=$('toast');
+    $('copyBtn').onclick=function(){
+      var done=function(){ toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show');},1800); };
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(summary).then(done,done); }
+      else { var t=document.createElement('textarea'); t.value=summary; document.body.appendChild(t); t.select(); try{document.execCommand('copy');}catch(e){} t.remove(); done(); }
+    };
+    calc();
+  })();
+  </script>
+  <!-- ===== Kool Talks 3D water-ripple background (no library, light for phones) ===== -->
+  <canvas id="ktRipple" aria-hidden="true"></canvas>
+  <style>
+    #ktRipple{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block;}
+  </style>
+  <script>
+  (function(){
+    var cv=document.getElementById('ktRipple'); if(!cv||!cv.getContext) return;
+    var ctx=cv.getContext('2d',{alpha:false});
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var W,H,S,a,b,img,data,running=true,slow=false;
+    // Brand colours: cream #FDE69A, green #04A550, white highlight
+    var CR=253,CG=230,CB=154, GR=4,GG=165,GB=80;
+    function setup(){
+      var vw=window.innerWidth, vh=window.innerHeight;
+      S=Math.max(3,Math.sqrt(vw*vh/45000));          // cell size in px (approx 45k cells max)
+      W=Math.max(40,Math.ceil(vw/S)); H=Math.max(40,Math.ceil(vh/S));
+      cv.width=W; cv.height=H;
+      a=new Float32Array(W*H); b=new Float32Array(W*H);
+      img=ctx.createImageData(W,H); data=img.data;
+      for(var i=3;i<data.length;i+=4) data[i]=255;
+    }
+    function drop(px,py,r,amp){
+      var cx=Math.round(px/S), cy=Math.round(py/S);
+      for(var y=-r;y<=r;y++)for(var x=-r;x<=r;x++){
+        var d=x*x+y*y; if(d>r*r) continue;
+        var X=cx+x,Y=cy+y; if(X<1||Y<1||X>=W-1||Y>=H-1) continue;
+        a[Y*W+X]+=amp*(1-d/(r*r+1));
+      }
+    }
+    function step(){
+      for(var y=1;y<H-1;y++){var o=y*W;
+        for(var x=1;x<W-1;x++){var i=o+x;
+          var n=(a[i-1]+a[i+1]+a[i-W]+a[i+W])*0.5-b[i];
+          b[i]=n*0.982;
+        }}
+      var t=a;a=b;b=t;
+    }
+    function render(time){
+      var t=time*0.00035;
+      // Slow flowing waves (always) + ripple heights -> shaded like a 3D water surface
+      for(var y=1;y<H-1;y++){
+        var fy=y*S;
+        for(var x=1;x<W-1;x++){
+          var i=y*W+x, fx=x*S;
+          var sx=(a[i+1]-a[i-1])*0.012, sy=(a[i+W]-a[i-W])*0.012;
+          // analytic slope of gentle flow field
+          sx+=0.75*Math.cos(fx*0.016+fy*0.006+t*2.1)+0.45*Math.cos(fx*0.027-fy*0.011-t*1.3);
+          sy+=0.60*Math.cos(fy*0.014-fx*0.008+t*1.7)+0.35*Math.cos(fy*0.024+fx*0.010-t*0.9);
+          var L=-(sx*0.62+sy*0.78)*0.22;               // light from top-left
+          var r,g,bl,p=i*4;
+          if(L>0){ L=L>1?1:L; L*=0.75;                  // highlight -> white
+            r=CR+(255-CR)*L; g=CG+(255-CG)*L; bl=CB+(255-CB)*L;
+          } else { L=-L; L=L>1?1:L; L*=0.32;            // shadow -> soft green
+            r=CR+(GR-CR)*L; g=CG+(GG-CG)*L; bl=CB+(GB-CB)*L;
+          }
+          data[p]=r; data[p+1]=g; data[p+2]=bl;
+        }
+      }
+      ctx.putImageData(img,0,0);
+    }
+    var last=0, frames=0, slowCount=0, nextDrop=0, prevT=0;
+    function loop(time){
+      if(!running) return;
+      requestAnimationFrame(loop);
+      if(time-last<32) return;                          // ~30 fps, saves battery
+      var dt=time-last; last=time;
+      if(frames>20 && frames<140){ if(dt>60) slowCount++; if(slowCount>25){ slow=true; running=false; return; } }
+      frames++;
+      if(time>nextDrop){ drop(Math.random()*window.innerWidth,Math.random()*window.innerHeight,2,120); nextDrop=time+2200+Math.random()*2500; }
+      step(); render(time);
+    }
+    setup();
+    if(reduce){ render(0); }
+    else {
+      requestAnimationFrame(loop);
+      window.addEventListener('pointerdown',function(e){ if(!slow) drop(e.clientX,e.clientY,4,700); },{passive:true});
+      var lastMove=0;
+      window.addEventListener('pointermove',function(e){
+        if(slow||e.pointerType!=='mouse') return;
+        var n=performance.now(); if(n-lastMove<45) return; lastMove=n;
+        drop(e.clientX,e.clientY,2,90);
+      },{passive:true});
+      document.addEventListener('visibilitychange',function(){
+        if(document.hidden){ running=false; } else if(!slow && !running){ running=true; requestAnimationFrame(loop); }
+      });
+    }
+    var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ setup(); render(performance.now()); },200); });
+  })();
+  </script>
+
+</body>
+</html>
